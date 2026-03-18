@@ -1,0 +1,14 @@
+{
+	" ⦁ Brand ": [ "ro.product.brand", "ro.product.product.brand", "ro.product.odm.brand", "ro.product.vendor.brand", "ro.product.system_ext.brand", "ro.dolby.brand" ],
+	" ⦁ Manufacturer ": [ "ro.product.manufacturer", "ro.product.vendor.manufacturer", "ro.product.odm.manufacturer", "ro.product.product.manufacturer", "ro.product.system_ext.manufacturer", "ro.product.system.manufacturer", "ro.dolby.manufacturer" ],
+	" ⦁ Model ": [ "ro.product.model", "ro.product.product.model", "ro.product.system_ext.model", "ro.product.system.model", "ro.product.vendor.model", "ro.product.odm.model", "ro.vivo.product.release.model" ],
+	" ⦁ Vendor Name ": [ "ro.product.product.name", "ro.product.system_ext.name", "ro.product.system.name", "ro.product.name", "ro.vivo.product.release.name" ],
+	" ⦁ Product ": [ "ro.product.device", "ro.product.product.device", "ro.product.system_ext.device", "ro.product.system.device", "ro.product.mod_device", "ro.miui.cust_device", "ro.product.vendor.device", "ro.product.board" ],
+	" ⦁ Platform ": [ "ro.oppo.market.name", "ro.product.product.marketname", "ro.product.system_ext.marketname", "ro.product.system.marketname" ],
+	" ⦁ Android ver ": [ "ro.odm.build.version.release", "ro.product.build.version.release", "ro.build.version.release", "ro.vivo.os.version" ],
+	" ⦁ Security date patch ": [ "ro.build.version.security_patch" ],
+	" ⦁ Build id ": [ "ro.product.build.id", "ro.build.id" ],
+	" ⦁ Build date ": [ "ro.product.build.date", "ro.system.build.date", "ro.build.date", "ro.bootimage.build.date" ],
+	" ⦁ Miui ver ": [ "ro.miui.ui.version.code", "ro.miui.ui.version.name" ],
+	" ⦁ Description ": [ "ro.build.description" ]
+}

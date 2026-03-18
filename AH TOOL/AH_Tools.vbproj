@@ -1,0 +1,630 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="14.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="..\packages\Costura.Fody.5.7.0\build\Costura.Fody.props" Condition="Exists('..\packages\Costura.Fody.5.7.0\build\Costura.Fody.props')" />
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProjectGuid>{167A5396-5713-4194-89B4-03360CA6ECD9}</ProjectGuid>
+    <OutputType>WinExe</OutputType>
+    <StartupObject>AH_Tools.My.MyApplication</StartupObject>
+    <RootNamespace>AH_Tools</RootNamespace>
+    <AssemblyName>AH_Tools</AssemblyName>
+    <FileAlignment>512</FileAlignment>
+    <MyType>WindowsForms</MyType>
+    <TargetFrameworkVersion>v4.8</TargetFrameworkVersion>
+    <AutoGenerateBindingRedirects>true</AutoGenerateBindingRedirects>
+    <Deterministic>true</Deterministic>
+    <NuGetPackageImportStamp>
+    </NuGetPackageImportStamp>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <DefineDebug>true</DefineDebug>
+    <DefineTrace>true</DefineTrace>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DocumentationFile>WindowsApp1.xml</DocumentationFile>
+    <NoWarn>42016,41999,42017,42018,42019,42032,42036,42020,42021,42022</NoWarn>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <DebugType>pdbonly</DebugType>
+    <DefineDebug>false</DefineDebug>
+    <DefineTrace>true</DefineTrace>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DocumentationFile>WindowsApp1.xml</DocumentationFile>
+    <NoWarn>42016,41999,42017,42018,42019,42032,42036,42020,42021,42022</NoWarn>
+  </PropertyGroup>
+  <PropertyGroup>
+    <OptionExplicit>On</OptionExplicit>
+  </PropertyGroup>
+  <PropertyGroup>
+    <OptionCompare>Binary</OptionCompare>
+  </PropertyGroup>
+  <PropertyGroup>
+    <OptionStrict>Off</OptionStrict>
+  </PropertyGroup>
+  <PropertyGroup>
+    <OptionInfer>On</OptionInfer>
+  </PropertyGroup>
+  <PropertyGroup>
+    <ApplicationManifest>My Project\app.manifest</ApplicationManifest>
+  </PropertyGroup>
+  <PropertyGroup>
+    <ApplicationIcon>icon.ico</ApplicationIcon>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="adblib">
+      <HintPath>..\lib\adblib.dll</HintPath>
+    </Reference>
+    <Reference Include="Costura, Version=5.7.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <HintPath>..\packages\Costura.Fody.5.7.0\lib\netstandard1.0\Costura.dll</HintPath>
+    </Reference>
+    <Reference Include="DevExpress.BonusSkins.v24.1" />
+    <Reference Include="DevExpress.Data.v24.1" />
+    <Reference Include="DevExpress.Data.Desktop.v24.1" />
+    <Reference Include="DevExpress.Utils.v24.1" />
+    <Reference Include="DevExpress.Sparkline.v24.1.Core" />
+    <Reference Include="DevExpress.XtraBars.v24.1, Version=24.1.3.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL" />
+    <Reference Include="DevExpress.XtraEditors.v24.1" />
+    <Reference Include="DevExpress.Printing.v24.1.Core" />
+    <Reference Include="DevExpress.Drawing.v24.1" />
+    <Reference Include="DevExpress.XtraGrid.v24.1, Version=24.1.3.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a, processorArchitecture=MSIL" />
+    <Reference Include="DevExpress.XtraLayout.v24.1, Version=24.1.3.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a" />
+    <Reference Include="DevExpress.XtraPrinting.v24.1, Version=24.1.3.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a" />
+    <Reference Include="Downloader">
+      <HintPath>..\lib\Downloader.dll</HintPath>
+    </Reference>
+    <Reference Include="EX4FS">
+      <HintPath>..\lib\EX4FS.dll</HintPath>
+    </Reference>
+    <Reference Include="ICSharpCode.SharpZipLib, Version=0.85.4.369, Culture=neutral, PublicKeyToken=1b03e6acf1164f73, processorArchitecture=MSIL">
+      <HintPath>..\packages\ICSharpCode.SharpZipLib.dll.0.85.4.369\lib\net20\ICSharpCode.SharpZipLib.dll</HintPath>
+    </Reference>
+    <Reference Include="Ionic.Zip, Version=1.9.1.8, Culture=neutral, PublicKeyToken=edbe51ad942a3f5c, processorArchitecture=MSIL">
+      <HintPath>..\packages\Ionic.Zip.1.9.1.8\lib\Ionic.Zip.dll</HintPath>
+    </Reference>
+    <Reference Include="libraryusb">
+      <HintPath>..\lib\libraryusb.dll</HintPath>
+    </Reference>
+    <Reference Include="LibUsbDotNet.LibUsbDotNet, Version=2.2.0.0, Culture=neutral, PublicKeyToken=c677239abe1e02a9, processorArchitecture=MSIL">
+      <HintPath>..\packages\LibUsbDotNet.2.2.75\lib\net46\LibUsbDotNet.LibUsbDotNet.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="Microsoft.Win32.Primitives, Version=4.0.2.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.Win32.Primitives.4.3.0\lib\net46\Microsoft.Win32.Primitives.dll</HintPath>
+      <Private>True</Private>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="mipatch">
+      <HintPath>..\lib\mipatch.dll</HintPath>
+    </Reference>
+    <Reference Include="Newtonsoft.Json, Version=13.0.0.0, Culture=neutral, PublicKeyToken=30ad4fe6b2a6aeed, processorArchitecture=MSIL">
+      <HintPath>..\packages\Newtonsoft.Json.13.0.4\lib\net45\Newtonsoft.Json.dll</HintPath>
+    </Reference>
+    <Reference Include="System" />
+    <Reference Include="System.AppContext, Version=4.1.1.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.AppContext.4.3.0\lib\net463\System.AppContext.dll</HintPath>
+      <Private>True</Private>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="System.Buffers, Version=4.0.5.0, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Buffers.4.6.1\lib\net462\System.Buffers.dll</HintPath>
+    </Reference>
+    <Reference Include="System.ComponentModel.Composition" />
+    <Reference Include="System.Console, Version=4.0.1.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Console.4.3.0\lib\net46\System.Console.dll</HintPath>
+      <Private>True</Private>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="System.Data" />
+    <Reference Include="System.Deployment" />
+    <Reference Include="System.Diagnostics.DiagnosticSource, Version=4.0.1.0, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Diagnostics.DiagnosticSource.4.3.0\lib\net46\System.Diagnostics.DiagnosticSource.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Diagnostics.Tracing, Version=4.1.1.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Diagnostics.Tracing.4.3.0\lib\net462\System.Diagnostics.Tracing.dll</HintPath>
+      <Private>True</Private>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="System.Drawing" />
+    <Reference Include="System.Globalization.Calendars, Version=4.0.2.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Globalization.Calendars.4.3.0\lib\net46\System.Globalization.Calendars.dll</HintPath>
+      <Private>True</Private>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="System.IO, Version=4.1.1.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.IO.4.3.0\lib\net462\System.IO.dll</HintPath>
+      <Private>True</Private>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="System.IO.Compression, Version=4.1.2.0, Culture=neutral, PublicKeyToken=b77a5c561934e089, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.IO.Compression.4.3.0\lib\net46\System.IO.Compression.dll</HintPath>
+      <Private>True</Private>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="System.IO.Compression.FileSystem" />
+    <Reference Include="System.IO.Compression.ZipFile, Version=4.0.2.0, Culture=neutral, PublicKeyToken=b77a5c561934e089, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.IO.Compression.ZipFile.4.3.0\lib\net46\System.IO.Compression.ZipFile.dll</HintPath>
+      <Private>True</Private>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="System.IO.FileSystem, Version=4.0.2.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.IO.FileSystem.4.3.0\lib\net46\System.IO.FileSystem.dll</HintPath>
+      <Private>True</Private>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="System.IO.FileSystem.Primitives, Version=4.0.2.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.IO.FileSystem.Primitives.4.3.0\lib\net46\System.IO.FileSystem.Primitives.dll</HintPath>
+      <Private>True</Private>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="System.Linq, Version=4.1.1.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Linq.4.3.0\lib\net463\System.Linq.dll</HintPath>
+      <Private>True</Private>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="System.Linq.Expressions, Version=4.1.1.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Linq.Expressions.4.3.0\lib\net463\System.Linq.Expressions.dll</HintPath>
+      <Private>True</Private>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="System.Management" />
+    <Reference Include="System.Memory, Version=4.0.5.0, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Memory.4.6.3\lib\net462\System.Memory.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Net.Http, Version=4.1.1.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Net.Http.4.3.0\lib\net46\System.Net.Http.dll</HintPath>
+      <Private>True</Private>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="System.Net.Sockets, Version=4.1.1.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Net.Sockets.4.3.0\lib\net46\System.Net.Sockets.dll</HintPath>
+      <Private>True</Private>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="System.Numerics" />
+    <Reference Include="System.Numerics.Vectors, Version=4.1.6.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Numerics.Vectors.4.6.1\lib\net462\System.Numerics.Vectors.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Reflection, Version=4.1.1.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Reflection.4.3.0\lib\net462\System.Reflection.dll</HintPath>
+      <Private>True</Private>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="System.Runtime, Version=4.1.1.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Runtime.4.3.0\lib\net462\System.Runtime.dll</HintPath>
+      <Private>True</Private>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="System.Runtime.CompilerServices.Unsafe, Version=6.0.3.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Runtime.CompilerServices.Unsafe.6.1.2\lib\net462\System.Runtime.CompilerServices.Unsafe.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Runtime.Extensions, Version=4.1.1.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Runtime.Extensions.4.3.0\lib\net462\System.Runtime.Extensions.dll</HintPath>
+      <Private>True</Private>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="System.Runtime.InteropServices, Version=4.1.1.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Runtime.InteropServices.4.3.0\lib\net463\System.Runtime.InteropServices.dll</HintPath>
+      <Private>True</Private>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="System.Runtime.InteropServices.RuntimeInformation, Version=4.0.1.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Runtime.InteropServices.RuntimeInformation.4.3.0\lib\net45\System.Runtime.InteropServices.RuntimeInformation.dll</HintPath>
+      <Private>True</Private>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="System.Security.Cryptography.Algorithms, Version=4.2.1.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Security.Cryptography.Algorithms.4.3.0\lib\net463\System.Security.Cryptography.Algorithms.dll</HintPath>
+      <Private>True</Private>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="System.Security.Cryptography.Encoding, Version=4.0.1.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Security.Cryptography.Encoding.4.3.0\lib\net46\System.Security.Cryptography.Encoding.dll</HintPath>
+      <Private>True</Private>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="System.Security.Cryptography.Primitives, Version=4.0.1.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Security.Cryptography.Primitives.4.3.0\lib\net46\System.Security.Cryptography.Primitives.dll</HintPath>
+      <Private>True</Private>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="System.Security.Cryptography.X509Certificates, Version=4.1.1.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Security.Cryptography.X509Certificates.4.3.0\lib\net461\System.Security.Cryptography.X509Certificates.dll</HintPath>
+      <Private>True</Private>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="System.Text.RegularExpressions, Version=4.1.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Text.RegularExpressions.4.3.0\lib\net463\System.Text.RegularExpressions.dll</HintPath>
+      <Private>True</Private>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="mscorlib" />
+    <Reference Include="System.Web" />
+    <Reference Include="System.Windows.Forms" />
+    <Reference Include="System.Xml" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Xml.Linq" />
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="System.Xml.ReaderWriter, Version=4.1.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Xml.ReaderWriter.4.3.0\lib\net46\System.Xml.ReaderWriter.dll</HintPath>
+      <Private>True</Private>
+      <Private>True</Private>
+    </Reference>
+  </ItemGroup>
+  <ItemGroup>
+    <Import Include="Microsoft.VisualBasic" />
+    <Import Include="System" />
+    <Import Include="System.Collections" />
+    <Import Include="System.Collections.Generic" />
+    <Import Include="System.Data" />
+    <Import Include="System.Drawing" />
+    <Import Include="System.Diagnostics" />
+    <Import Include="System.Windows.Forms" />
+    <Import Include="System.Linq" />
+    <Import Include="System.Xml.Linq" />
+    <Import Include="System.Threading.Tasks" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="advanced\CriticalDataHexParser.vb" />
+    <Compile Include="advanced\extension.vb" />
+    <Compile Include="advanced\innet.vb" />
+    <Compile Include="advanced\Model_List.vb" />
+    <Compile Include="advanced\OOps.vb" />
+    <Compile Include="advanced\parse_cpio.vb" />
+    <Compile Include="advanced\preloader_parser.vb" />
+    <Compile Include="advanced\price_list.vb" />
+    <Compile Include="database\User_List.vb" />
+    <Compile Include="database\User_Login.vb" />
+    <Compile Include="database\User_Reg.vb" />
+    <Compile Include="database\User_Sec.vb" />
+    <Compile Include="database\User_Services.vb" />
+    <Compile Include="Kirin\CRC.vb" />
+    <Compile Include="Kirin\hisi.vb" />
+    <Compile Include="Kirin\ImageFlasher.vb" />
+    <Compile Include="Main.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Main.Designer.vb">
+      <DependentUpon>Main.vb</DependentUpon>
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Mediatek\bootloader\cryptutils.vb" />
+    <Compile Include="Mediatek\bootloader\hwcrypto.vb" />
+    <Compile Include="Mediatek\bootloader\hwcrypto_dxcc.vb" />
+    <Compile Include="Mediatek\bootloader\hwcrypto_sej.vb" />
+    <Compile Include="Mediatek\bootloader\seccfg.vb" />
+    <Compile Include="Mediatek\config\brom_config.vb" />
+    <Compile Include="Mediatek\config\DAconfig.vb" />
+    <Compile Include="Mediatek\config\mtkconfig.vb" />
+    <Compile Include="Mediatek\Library\Auth\auth.vb" />
+    <Compile Include="Mediatek\Library\DA\daconfig.vb" />
+    <Compile Include="Mediatek\Library\DA\legacy\dalegacy_lib.vb" />
+    <Compile Include="Mediatek\Library\DA\legacy\dalegacy_param.vb" />
+    <Compile Include="Mediatek\Library\DA\legacy\extension\dalegacy_flash_param.vb" />
+    <Compile Include="Mediatek\Library\DA\legacy\extension\dalegacy_iot_flash_param.vb" />
+    <Compile Include="Mediatek\Library\DA\legacy\extension\legacy.vb" />
+    <Compile Include="Mediatek\Library\DA\mtk_daloader.vb" />
+    <Compile Include="Mediatek\Library\DA\mtk_da_handler.vb" />
+    <Compile Include="Mediatek\Library\DA\xflash\extension\XFlashExt.vb" />
+    <Compile Include="Mediatek\Library\DA\xflash\xflash_lib.vb" />
+    <Compile Include="Mediatek\Library\DA\xflash\xflash_param.vb" />
+    <Compile Include="Mediatek\Library\DA\xml\extension\XmlFlashExt.vb" />
+    <Compile Include="Mediatek\Library\DA\xml\xml_cmd.vb" />
+    <Compile Include="Mediatek\Library\DA\xml\xml_lib.vb" />
+    <Compile Include="Mediatek\Library\DA\xml\xml_param.vb" />
+    <Compile Include="Mediatek\Library\exploit_handler.vb" />
+    <Compile Include="Mediatek\Library\generad_scatter.vb" />
+    <Compile Include="Mediatek\Library\gprparse.vb" />
+    <Compile Include="Mediatek\Library\mtk_class.vb" />
+    <Compile Include="Mediatek\Library\mtk_preloader.vb" />
+    <Compile Include="Mediatek\Library\partition.vb" />
+    <Compile Include="Mediatek\Library\pmt.vb" />
+    <Compile Include="Mediatek\Library\utils.vb" />
+    <Compile Include="Mediatek\listcollection.vb" />
+    <Compile Include="Mediatek\mediaset.vb" />
+    <Compile Include="Mediatek\meta\META_CLI.vb" />
+    <Compile Include="Mediatek\meta\META_CMD.vb" />
+    <Compile Include="Mediatek\meta\META_EXT.vb" />
+    <Compile Include="Mediatek\meta\META_SLA.vb" />
+    <Compile Include="Mediatek\mtkxml.vb" />
+    <Compile Include="Mediatek\OFPExtractor.vb" />
+    <Compile Include="Mediatek\StructConverter.vb" />
+    <Compile Include="Mediatek\Thread_Handelmtk.vb" />
+    <Compile Include="My Project\AssemblyInfo.vb" />
+    <Compile Include="My Project\Application.Designer.vb">
+      <AutoGen>True</AutoGen>
+      <DependentUpon>Application.myapp</DependentUpon>
+      <DesignTime>True</DesignTime>
+    </Compile>
+    <Compile Include="My Project\Resources.Designer.vb">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Resources.resx</DependentUpon>
+    </Compile>
+    <Compile Include="My Project\Settings.Designer.vb">
+      <AutoGen>True</AutoGen>
+      <DependentUpon>Settings.settings</DependentUpon>
+      <DesignTimeSharedInput>True</DesignTimeSharedInput>
+    </Compile>
+    <Compile Include="Pages\Android_Process.vb" />
+    <Compile Include="Pages\Form_Kirin.Designer.vb">
+      <DependentUpon>Form_Kirin.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Pages\Form_Kirin.vb">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Pages\Form_Loading.Designer.vb">
+      <DependentUpon>Form_Loading.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Pages\Form_Loading.vb">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Pages\Form_Login.Designer.vb">
+      <DependentUpon>Form_Login.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Pages\Form_Login.vb">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Pages\Form_MiFlash.Designer.vb">
+      <DependentUpon>Form_MiFlash.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Pages\Form_MiFlash.vb">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Pages\Form_Model.Designer.vb">
+      <DependentUpon>Form_Model.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Pages\Form_Model.vb">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Pages\Form_MTK_Universal.Designer.vb">
+      <DependentUpon>Form_MTK_Universal.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Pages\Form_MTK_Universal.vb">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Pages\Form_Odin.Designer.vb">
+      <DependentUpon>Form_Odin.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Pages\Form_Odin.vb">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Pages\Form_Qualcomm.Designer.vb">
+      <DependentUpon>Form_Qualcomm.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Pages\Form_Qualcomm.vb">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Pages\Form_Samsung.Designer.vb">
+      <DependentUpon>Form_Samsung.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Pages\Form_Samsung.vb">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Pages\Form_Unisoc.Designer.vb">
+      <DependentUpon>Form_Unisoc.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Pages\Form_Unisoc.vb">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Pages\Form_XML.Designer.vb">
+      <DependentUpon>Form_XML.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Pages\Form_XML.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Pages\Main_Server.Designer.vb">
+      <DependentUpon>Main_Server.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Pages\Main_Server.vb">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="Qualcomm\config\firehose_pkt.vb" />
+    <Compile Include="Qualcomm\config\GeneratXml.vb" />
+    <Compile Include="Qualcomm\config\utils.vb" />
+    <Compile Include="Qualcomm\config\xmlparse.vb" />
+    <Compile Include="Qualcomm\diag\Diagphone.vb" />
+    <Compile Include="Qualcomm\diag\ImeiDotnet.vb" />
+    <Compile Include="Qualcomm\diag\Listdiagport.vb" />
+    <Compile Include="Qualcomm\diag\QCN_Editor.vb" />
+    <Compile Include="Qualcomm\diag\qmslphone\AKey_Info.vb" />
+    <Compile Include="Qualcomm\diag\qmslphone\LogAAGPSType3Measurement.vb" />
+    <Compile Include="Qualcomm\diag\qmslphone\LogCGPSMeasurement.vb" />
+    <Compile Include="Qualcomm\diag\qmslphone\LogCGPSPrescibedDwellResults.vb" />
+    <Compile Include="Qualcomm\diag\qmslphone\Logger.vb" />
+    <Compile Include="Qualcomm\diag\qmslphone\LogGPSDemodulationSoftDecisions.vb" />
+    <Compile Include="Qualcomm\diag\qmslphone\LogLTEAGC.vb" />
+    <Compile Include="Qualcomm\diag\qmslphone\LogLTEAntCorrelation.vb" />
+    <Compile Include="Qualcomm\diag\qmslphone\LogMessage.vb" />
+    <Compile Include="Qualcomm\diag\qmslphone\LogMfloRssiValueDynamicParams.vb" />
+    <Compile Include="Qualcomm\diag\qmslphone\MassStorageDownload.vb" />
+    <Compile Include="Qualcomm\diag\qmslphone\Message.vb" />
+    <Compile Include="Qualcomm\diag\qmslphone\Phone.vb" />
+    <Compile Include="Qualcomm\diag\qmslphone\RFCardInfo.vb" />
+    <Compile Include="Qualcomm\gptdata\gptpartition.vb" />
+    <Compile Include="Qualcomm\libary\FileTransfer.vb" />
+    <Compile Include="Qualcomm\libary\flashprogramer.vb" />
+    <Compile Include="Qualcomm\libary\gpt.vb" />
+    <Compile Include="Qualcomm\libary\Oppo_Exploit.vb" />
+    <Compile Include="Qualcomm\libary\sahara.vb" />
+    <Compile Include="Qualcomm\libary\saharamode.vb" />
+    <Compile Include="Qualcomm\qualcom.vb" />
+    <Compile Include="Qualcomm\ThreadHandeling.vb" />
+    <Compile Include="Samsung\Samsung_MTP.vb" />
+    <Compile Include="Samsung\Thread_Samsung.vb" />
+    <Compile Include="Samsung\USB_Class.vb" />
+    <Compile Include="UI\RDA_UI.vb" />
+    <Compile Include="Unisoc\api\PortIO.vb" />
+    <Compile Include="Unisoc\api\Unisoc_lib.vb" />
+    <Compile Include="Unisoc\Unisoc_ErrorCodeHelper.vb" />
+    <Compile Include="Unisoc\Unisoc_Checksum.vb" />
+    <Compile Include="Unisoc\Unisoc_CMD.vb" />
+    <Compile Include="Unisoc\Unisoc_Ext4.vb" />
+    <Compile Include="Unisoc\Unisoc_ImageReader.vb" />
+    <Compile Include="Unisoc\Unisoc_ImageWriter.vb" />
+    <Compile Include="Unisoc\Unisoc_PAC.vb" />
+    <Compile Include="Unisoc\Unisoc_Serial.vb" />
+    <Compile Include="Unisoc\Unisoc_Thread.vb" />
+    <Compile Include="usb\SerialDevices.vb" />
+    <Compile Include="usb\usblibrary.vb" />
+    <Compile Include="usb\usbstate.vb" />
+    <Compile Include="usb\winUsb.vb" />
+  </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="Main.resx">
+      <DependentUpon>Main.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="My Project\licenses.licx" />
+    <EmbeddedResource Include="My Project\Resources.resx">
+      <Generator>VbMyResourcesResXFileCodeGenerator</Generator>
+      <LastGenOutput>Resources.Designer.vb</LastGenOutput>
+      <CustomToolNamespace>My.Resources</CustomToolNamespace>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Pages\Form_Kirin.resx">
+      <DependentUpon>Form_Kirin.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Pages\Form_Loading.resx">
+      <DependentUpon>Form_Loading.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Pages\Form_Login.resx">
+      <DependentUpon>Form_Login.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Pages\Form_MiFlash.resx">
+      <DependentUpon>Form_MiFlash.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Pages\Form_Model.resx">
+      <DependentUpon>Form_Model.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Pages\Form_MTK_Universal.resx">
+      <DependentUpon>Form_MTK_Universal.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Pages\Form_Odin.resx">
+      <DependentUpon>Form_Odin.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Pages\Form_Qualcomm.resx">
+      <DependentUpon>Form_Qualcomm.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Pages\Form_Samsung.resx">
+      <DependentUpon>Form_Samsung.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Pages\Form_Unisoc.resx">
+      <DependentUpon>Form_Unisoc.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Pages\Form_XML.resx">
+      <DependentUpon>Form_XML.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Pages\Main_Server.resx">
+      <DependentUpon>Main_Server.vb</DependentUpon>
+    </EmbeddedResource>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="bin\Debug\RDAConfig" />
+    <None Include="bin\Debug\RDAConfig.config" />
+    <None Include="My Project\app.manifest" />
+    <None Include="My Project\Application.myapp">
+      <Generator>MyApplicationCodeGenerator</Generator>
+      <LastGenOutput>Application.Designer.vb</LastGenOutput>
+    </None>
+    <None Include="My Project\Settings.settings">
+      <Generator>SettingsSingleFileGenerator</Generator>
+      <CustomToolNamespace>My</CustomToolNamespace>
+      <LastGenOutput>Settings.Designer.vb</LastGenOutput>
+    </None>
+    <None Include="App.config" />
+    <None Include="packages.config" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\clear-format.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\close.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\document.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\face-recognition.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\google.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\locked.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\locked-folder.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\qcbuild.json" />
+    <None Include="Resources\reload.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\shield.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\sprd_config.json5" />
+    <None Include="Resources\unlock.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\updated.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\warning.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\information.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\huawei.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\facebook.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\flash.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\folder.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\open-folder.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\setting.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\telegram.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\whatsapp.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\xiaomi.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\youtube.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="icon.ico" />
+  </ItemGroup>
+  <ItemGroup>
+    <WCFMetadata Include="Connected Services\" />
+  </ItemGroup>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.VisualBasic.targets" />
+  <Import Project="..\packages\Fody.6.5.5\build\Fody.targets" Condition="Exists('..\packages\Fody.6.5.5\build\Fody.targets')" />
+  <Target Name="EnsureNuGetPackageBuildImports" BeforeTargets="PrepareForBuild">
+    <PropertyGroup>
+      <ErrorText>This project references NuGet package(s) that are missing on this computer. Use NuGet Package Restore to download them.  For more information, see http://go.microsoft.com/fwlink/?LinkID=322105. The missing file is {0}.</ErrorText>
+    </PropertyGroup>
+    <Error Condition="!Exists('..\packages\Fody.6.5.5\build\Fody.targets')" Text="$([System.String]::Format('$(ErrorText)', '..\packages\Fody.6.5.5\build\Fody.targets'))" />
+    <Error Condition="!Exists('..\packages\Costura.Fody.5.7.0\build\Costura.Fody.props')" Text="$([System.String]::Format('$(ErrorText)', '..\packages\Costura.Fody.5.7.0\build\Costura.Fody.props'))" />
+    <Error Condition="!Exists('..\packages\Costura.Fody.5.7.0\build\Costura.Fody.targets')" Text="$([System.String]::Format('$(ErrorText)', '..\packages\Costura.Fody.5.7.0\build\Costura.Fody.targets'))" />
+  </Target>
+  <Import Project="..\packages\Costura.Fody.5.7.0\build\Costura.Fody.targets" Condition="Exists('..\packages\Costura.Fody.5.7.0\build\Costura.Fody.targets')" />
+</Project>
